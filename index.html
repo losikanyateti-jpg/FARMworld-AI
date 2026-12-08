@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#0f1115">
+
+<title>FARMworld AI by ATETIC</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  background: #0f1115;
+  color: white;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: #14532d;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.card h2 {
+  margin: 5px;
+}
+
+.subtitle {
+  color: #d1fae5;
+  font-size: 13px;
+}
+
+button {
+  background: #eee;
+  color: #111;
+  border: none;
+  padding: 11px;
+  border-radius: 20px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.chat {
+  background: #1a1d23;
+  height: 340px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.msg {
+  background: #2a2e37;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.me {
+  background: #166534;
+  text-align: right;
+  margin-left: 25px;
+}
+
+.bot {
+  margin-right: 15px;
+}
+
+.input-area {
+  margin-top: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #444;
+  background: #20242c;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #22c55e;
+}
+
+.send {
+  background: #16a34a;
+  color: white;
+  width: 100%;
+  padding: 14px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: #86efac;
+  margin: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🌱 FARMworld AI</h2>
+    <p>Powered by ATETIC</p>
+    <p class="subtitle">
+      Your Agricultural Knowledge Assistant
+    </p>
+  </div>
+
+  <div class="questions">
+    <button onclick="ask('What are the problems associated with coffee production in Kenya?')">
+      ☕ Coffee Kenya
+    </button>
+
+    <button onclick="ask('My maize is uneven in growth. What might be the problem?')">
+      🌽 Maize Uneven
+    </button>
+
+    <button onclick="ask('How do I raise rabbits?')">
+      🐰 Rabbits
+    </button>
+
+    <button onclick="ask('What are the challenges facing tea production in Kenya?')">
+      🍃 Tea Farming
+    </button>
+  </div>
+
+  <div class="chat" id="chat" role="log"
+       aria-live="polite" aria-label="Chat messages">
+
+    <div class="msg bot">
+      Hello! 🌱 I am FARMworld AI.
+
+      <br><br>
+      Ask me questions about crops, livestock,
+      horticulture and agribusiness.
+    </div>
+
+  </div>
+
+  <div class="input-area">
+
+    <input
+      id="q"
+      type="text"
+      maxlength="1000"
+      placeholder="Ask about any crop or animal..."
+      autocomplete="off"
+      aria-label="Your agricultural question"
+    >
+
+    <button class="send" onclick="send()">
+      SEND MESSAGE
+    </button>
+
+  </div>
+
+  <div class="status">
+    🛡️ FARMworld Security Upgrade 1
+  </div>
+
+  <div class="footer">
+    FARMworld by ATETIC © 2026
+  </div>
+
+</div>
+
+<script>
+
+// =================================
+// FARMworld AI SECURITY UPGRADE 1
+// =================================
+
+// 1. Safely display user messages
+
+function addUserMessage(text) {
+
+  const box = document.getElementById("chat");
+
+  const msg = document.createElement("div");
+
+  msg.className = "msg me";
+
+  // textContent prevents submitted HTML from executing
+  msg.textContent = text;
+
+  box.appendChild(msg);
+
+  box.scrollTop = box.scrollHeight;
+}
+
+
+// 2. Display trusted local AI responses
+
+function addBotMessage(content, isHTML = false) {
+
+  const box = document.getElementById("chat");
+
+  const msg = document.createElement("div");
+
+  msg.className = "msg bot";
+
+  if (isHTML) {
+
+    // Only our own predefined response templates
+    // may use HTML.
+
+    msg.innerHTML = content;
+
+  } else {
+
+    // All other content is treated as plain text.
+    msg.textContent = content;
+
+  }
+
+  box.appendChild(msg);
+
+  box.scrollTop = box.scrollHeight;
+}
+
+
+// 3. Local agricultural knowledge
+
+function getAnswer(q) {
+
+  const l = q.toLowerCase();
+
+  if (l.includes("coffee")) {
+
+    return {
+      html: true,
+      answer:
+      "<b>☕ COFFEE PRODUCTION IN KENYA</b><br><br>" +
+
+      "Major challenges:<br>" +
+      "1. Coffee Berry Disease<br>" +
+      "2. Coffee Leaf Rust<br>" +
+      "3. Coffee Berry Borer<br>" +
+      "4. Fluctuating market prices<br>" +
+      "5. Climate change<br>" +
+      "6. Ageing coffee trees<br><br>" +
+
+      "<b>Management:</b><br>" +
+      "Use suitable varieties such as Ruiru 11 and Batian, " +
+      "practice proper pruning, maintain field sanitation " +
+      "and follow recommended crop protection practices."
+    };
+
+  }
+
+
+  if (l.includes("uneven") || l.includes("maize")) {
+
+    return {
+      html: true,
+      answer:
+      "<b>🌽 UNEVEN MAIZE GROWTH</b><br><br>" +
+
+      "Possible causes:<br>" +
+      "1. Uneven planting depth<br>" +
+      "2. Poor soil fertility<br>" +
+      "3. Uneven soil moisture<br>" +
+      "4. Poor seed quality<br>" +
+      "5. Root damage<br>" +
+      "6. Pest and disease attack<br><br>" +
+
+      "<b>Management:</b><br>" +
+      "Check roots, soil moisture, planting depth " +
+      "and nutrient availability before applying fertilizers."
+    };
+
+  }
+
+
+  if (l.includes("rabbit")) {
+
+    return {
+      html: true,
+      answer:
+      "<b>🐰 RABBIT FARMING</b><br><br>" +
+
+      "Important management practices:<br>" +
+      "1. Provide suitable hay and balanced feed.<br>" +
+      "2. Supply clean drinking water.<br>" +
+      "3. Maintain dry and clean housing.<br>" +
+      "4. Monitor health regularly.<br>" +
+      "5. Maintain proper breeding records.<br>" +
+      "6. Seek veterinary assistance when animals become sick."
+    };
+
+  }
+
+
+  if (l.includes("tea")) {
+
+    return {
+      html: true,
+      answer:
+      "<b>🍃 TEA PRODUCTION IN KENYA</b><br><br>" +
+
+      "Major challenges:<br>" +
+      "1. Unreliable rainfall<br>" +
+      "2. Frost damage<br>" +
+      "3. Pest and disease attack<br>" +
+      "4. High production costs<br>" +
+      "5. Fluctuating market prices<br><br>" +
+
+      "<b>Management:</b><br>" +
+      "Practice proper plucking, pruning, " +
+      "soil fertility management and field sanitation."
+    };
+
+  }
+
+
+  // Unknown questions are returned as plain text.
+  // Never insert user input into HTML.
+
+  return {
+    html: false,
+    answer:
+    "I received your question: " + q +
+    "\n\nThis test version has limited agricultural knowledge. " +
+    "The next development stage will connect FARMworld " +
+    "to a real agricultural AI backend."
+  };
+
+}
+
+
+// 4. Suggested questions
+
+function ask(question) {
+
+  document.getElementById("q").value = question;
+
+  send();
+
+}
+
+
+// 5. Secure message handling
+
+function send() {
+
+  const input = document.getElementById("q");
+
+  const question = input.value.trim();
+
+  if (!question) {
+
+    return;
+
+  }
+
+
+  // Limit message size
+
+  if (question.length > 1000) {
+
+    alert("Your question exceeds the 1000-character limit.");
+
+    return;
+
+  }
+
+
+  // Display question safely
+
+  addUserMessage(question);
+
+  input.value = "";
+
+
+  // Generate local response
+
+  const result = getAnswer(question);
+
+
+  // Display answer
+
+  addBotMessage(result.answer, result.html);
+
+}
+
+
+// 6. Send message using Enter key
+
+document.getElementById("q").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+
+      send();
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
